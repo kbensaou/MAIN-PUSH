@@ -1,25 +1,17 @@
 :root {
-    --baby-pink: #ffd0e6;
-    --light-blue: #DCEAF5;
-    --lavender: #E8DFF5;
-    --butter-yellow: #FFF1C9;
-    --dark-text: #382e40;
-    --white: #FFFCFA;
-    --cream: #ffffffd2;
-    --smt: #ffffff7d;
-    
-    --Background: #151426;
-    --Secondary-background: #211F3B;
-    --Primary: #8B5CF6;
-    --Secondary: #A78BFA;
-    --Accent: #F472B6;
-    --Text: #F8FAFC;
+    --Background: #F4EFE8;
+    --Cards: #FFFCF8;
+    --Primary: #90685a;
+    --Secondary: #B08968;
+    --Accent: #DDB892;
+    --Accent2: #d4a06b;
+    --Text: #33251F;
 }
 
 body {
     font-family: arial, sans-serif;
-    background-color: var(--butter-yellow);
-    color: var(--dark-text);
+    background-color: var(--Background);
+    color: var(--Text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -32,20 +24,20 @@ body {
 }
 
 .header {
-    background-color: var(--baby-pink);
+    background-color: var(--Primary);
     padding: 35px 6%;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     min-height: 150px;
-    border-radius: 0 0 45px 45px;
+    border-radius: 0 0 20px 20px;
 }
 
 .header h1 {
     font-size: 38px;
     font-weight: normal;
-    color: var(--dark-text);
+    color: var(--Text);
     text-align: center;
 }
 
@@ -53,7 +45,7 @@ body {
     position: absolute;
     left: 6%;
     text-decoration: none;
-    color: var(--dark-text);
+    color: var(--Text);
     font-size: 35px;
     transition: transform 0.3s;
 }
@@ -78,20 +70,20 @@ body {
 }
 
 .card h2 {
-    color: var(--dark-text);
+    color: var(--Text);
     text-align: center;
     margin-bottom: 16px;
 }
 .card:nth-of-type(1){
-    background-color: var(--baby-pink);
+    background-color: var(--Secondary);
 }
 
 .card:nth-of-type(2){
-    background-color: var(--light-blue);
+    background-color: var(--Secondary);
 }
 
 .card:nth-of-type(3){
-    background-color: var(--lavender);
+    background-color: var(--Secondary);
 }
 
 .mini-cards {
@@ -108,14 +100,14 @@ body {
     padding: 12px;
     text-align: center;
     text-decoration: none;
-    color: var(--dark-text);
-    background: var(--smt);
+    color: var(--Text);
+    background: var(--Accent);
     border-radius: 8px;
     transition: transform 0.2s, background 0.2s;
 }
 
 .mini-card:hover {
-    background: var(--cream);
+    background: var(--Accent2);
     transform: translateY(-3px);
 }
 
@@ -139,12 +131,12 @@ body {
 }
 
 .quiz-container h2 {
-    color: #202b46;
+    color: var(--Text);
     margin-bottom: 30px;
 }
 
 #quiz {
-    background: white;
+    background: var(--Cards);
     padding: 35px;
     border-radius: 15px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -228,4 +220,15 @@ body {
 .result h3 {
     color: #536dfe;
     font-size: 35px;
+}
+
+.footer {
+    background-color: var(--Primary);
+    padding: 35px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 150px;
+    border-radius: 0 0 20px 20px;
 }
