@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résumé - WebQuiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="back-link">←</a>
+        <h1>Résumé du cours</h1>
+    </header>
+
+    <main class="container">
+        <h2>Résumé HTML, CSS et JavaScript</h2>
+        <p class="subtitle">
+            Retrouve ici les notions essentielles de ton cours.
+        </p>
+        <section class="summary-section">
+            <details>
+                <summary>HTML5 - Structure et contenu des pages Web</summary>
+                <p>
+                    HTML (HyperText Markup Language) est un langage de description
+                    qui permet de structurer et d'organiser le contenu d'une page Web.
+                    Il s'agit d'un langage côté client, interprété par le navigateur.
+                    Une page HTML est un fichier portant l'extension .html ou .htm,
+                    et la page d'accueil d'un site est généralement nommée index.html.
+                    Un document HTML possède une structure de base composée de
+                    &lt;!DOCTYPE html&gt;, &lt;html&gt;, &lt;head&gt; et &lt;body&gt;.
+                    La balise &lt;head&gt; contient les informations de la page
+                    (titre, encodage, liens CSS), tandis que &lt;body&gt; contient
+                    les éléments visibles. Les balises sont des éléments qui
+                    encadrent le contenu : elles peuvent être ouvrantes et
+                    fermantes ou orphelines comme &lt;br&gt; et &lt;img&gt;.
+                    Les attributs, déclarés dans la balise ouvrante, permettent
+                    de personnaliser les éléments. Les balises doivent être
+                    correctement imbriquées et fermées dans l'ordre inverse
+                    de leur ouverture.
+                    Pour organiser le texte, HTML propose les titres
+                    &lt;h1&gt; à &lt;h6&gt;, les paragraphes &lt;p&gt;,
+                    ainsi que les balises de mise en forme comme &lt;b&gt;,
+                    &lt;strong&gt;, &lt;i&gt;, &lt;em&gt;, &lt;u&gt;,
+                    &lt;s&gt;, &lt;sup&gt; et &lt;sub&gt;.
+                    La balise &lt;br&gt; permet un saut de ligne et
+                    &lt;pre&gt; conserve la mise en forme du texte.
+                    Les commentaires s'écrivent avec &lt;!-- --&gt;.
+                    Les conteneurs &lt;div&gt; et &lt;span&gt; servent
+                    à regrouper des éléments.
+                    Les listes sont créées avec &lt;ol&gt; pour les listes
+                    ordonnées et &lt;ul&gt; pour les listes non ordonnées,
+                    chaque élément étant placé dans &lt;li&gt;.
+                    Les images sont insérées avec &lt;img&gt;, principalement
+                    grâce aux attributs src, alt, width et height.
+                    Les liens hypertextes utilisent &lt;a&gt; avec l'attribut
+                    href pour indiquer la destination et target pour choisir
+                    où ouvrir la page.
+                    Les tableaux permettent d'organiser les données en lignes
+                    et colonnes avec &lt;table&gt;, &lt;tr&gt;, &lt;th&gt;
+                    et &lt;td&gt;. Ils peuvent également contenir
+                    &lt;caption&gt;, &lt;thead&gt;, &lt;tbody&gt; et
+                    &lt;tfoot&gt;.
+                    Les formulaires permettent de collecter les informations
+                    des utilisateurs à l'aide de &lt;form&gt;,
+                    &lt;input&gt;, &lt;label&gt;, &lt;textarea&gt;,
+                    &lt;select&gt;, &lt;option&gt; et &lt;button&gt;.
+                    Les attributs importants sont type, name, id, value,
+                    placeholder, required et action. Enfin, HTML5 propose
+                    des balises sémantiques comme &lt;header&gt;,
+                    &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;,
+                    &lt;article&gt;, &lt;aside&gt; et &lt;footer&gt;,
+                    qui permettent de donner un sens précis aux différentes
+                    parties d'une page Web.
+                </p>
+            </details>
+        </section>
+
+        <section class="summary-section">
+            <details>
+                <summary>CSS - Mise en forme et présentation des pages Web</summary>
+                <p>
+                    CSS (Cascading Style Sheets) est un langage de feuilles
+                    de style utilisé pour mettre en forme le contenu HTML.
+                    Il permet de contrôler les couleurs, les polices,
+                    les dimensions, les espacements et la disposition des
+                    éléments. CSS peut être intégré directement dans une
+                    balise avec l'attribut style (inline), dans la balise
+                    &lt;style&gt; du document HTML (interne), ou dans un
+                    fichier externe relié avec &lt;link&gt; (externe).
+                    Une règle CSS se compose d'un sélecteur et d'un bloc
+                    de déclarations contenant des propriétés et leurs valeurs.
+                    Les sélecteurs principaux sont le sélecteur de balise,
+                    de classe (.), d'identifiant (#) et le sélecteur universel (*).
+                    La cascade détermine quelle règle appliquer lorsque
+                    plusieurs déclarations ciblent le même élément.
+                    Les conflits sont résolus notamment selon la priorité,
+                    la spécificité et l'ordre des règles. L'héritage permet
+                    à certaines propriétés, notamment celles du texte,
+                    d'être transmises des éléments parents aux enfants.
+                    Les unités de longueur peuvent être absolues comme px
+                    ou relatives comme %, em, rem et vh.
+                    Les propriétés CSS permettent de personnaliser le texte
+                    avec color, font-family, font-size, font-weight,
+                    text-align et text-decoration. Les listes et les tableaux
+                    peuvent également être mis en forme grâce à list-style,
+                    border, border-collapse, padding et background-color.
+                    Le modèle de boîte (Box Model) représente chaque élément
+                    comme une boîte composée du contenu (content), du
+                    remplissage intérieur (padding), de la bordure (border)
+                    et de la marge extérieure (margin). La propriété
+                    width définit la largeur et height la hauteur.
+                    La propriété display contrôle le comportement d'affichage :
+                    block occupe une ligne, inline reste dans le flux du texte,
+                    inline-block combine les deux comportements et none
+                    masque complètement l'élément. La propriété position
+                    permet de placer les éléments avec static, relative,
+                    absolute et fixed. Le flottement (float) permet de
+                    positionner un élément à gauche ou à droite.
+
+                    Flexbox facilite la disposition des éléments dans un
+                    conteneur grâce à display: flex, justify-content,
+                    align-items, flex-direction, flex-wrap et gap.
+                    Les pseudo-classes permettent d'appliquer un style
+                    selon l'état d'un élément : :link, :visited, :hover,
+                    :active et :focus.
+                    Enfin, le Responsive Design permet d'adapter une page
+                    aux différentes tailles d'écran grâce aux Media Queries
+                    avec @media. Bootstrap est un framework CSS open-source
+                    qui facilite la création d'interfaces modernes et
+                    responsives en proposant des composants et des classes
+                    prédéfinis.
+                </p>
+            </details>
+        </section>
+
+        <section class="summary-section">
+            <details>
+                <summary>JavaScript - Programmation et interactivité</summary>
+                <p>
+                    JavaScript est un langage de script côté client, exécuté
+                    par le navigateur, qui permet de rendre les pages Web
+                    interactives et dynamiques. Il complète HTML, qui structure
+                    le contenu, et CSS, qui assure sa présentation.
+                    JavaScript permet notamment de manipuler le contenu HTML,
+                    gérer les événements, contrôler les formulaires et effectuer
+                    des traitements logiques. Le code peut être intégré dans
+                    une page HTML avec &lt;script&gt; ou placé dans un fichier
+                    externe portant l'extension .js. L'attribut defer permet
+                    de charger le script en parallèle et de l'exécuter après
+                    l'analyse du HTML, tandis que async convient aux scripts
+                    indépendants. Les commentaires s'écrivent avec // pour
+                    une seule ligne et /* */ pour plusieurs lignes.
+                    Une variable permet de stocker une valeur qui peut changer
+                    pendant l'exécution du programme. Elle se déclare avec
+                    var ou let, tandis que const sert à déclarer une constante
+                    dont la réaffectation est interdite. JavaScript utilise
+                    un typage dynamique : les principaux types comprennent
+                    Number, String, Boolean, Undefined, Null et Object.
+                    Les opérateurs permettent d'effectuer des calculs,
+                    des comparaisons et des opérations logiques.
+                    Les boîtes de dialogue alert(), confirm() et prompt()
+                    permettent respectivement d'afficher un message,
+                    demander une confirmation et saisir une information.
+                    Les structures conditionnelles permettent de prendre
+                    des décisions : if, else if, else et switch/case.
+                    Les structures répétitives permettent de répéter des
+                    instructions : for et while. Les instructions break
+                    et continue permettent respectivement d'interrompre
+                    une boucle et de passer à l'itération suivante.
+                    Une fonction est un sous-programme contenant des
+                    instructions exécutées lors de son appel. Elle se
+                    déclare avec function, peut recevoir des paramètres
+                    et retourner une valeur grâce à return. Une fonction
+                    anonyme est une fonction sans nom. La récursivité
+                    correspond à une fonction qui s'appelle elle-même
+                    et qui doit posséder une condition d'arrêt.
+                    Les tableaux (Array) permettent de stocker plusieurs
+                    valeurs dans une même variable. Chaque élément possède
+                    un indice qui commence à 0. La propriété length retourne
+                    le nombre d'éléments. Les méthodes sort(), reverse(),
+                    join() et forEach() permettent respectivement de trier,
+                    inverser, réunir et parcourir les éléments d'un tableau.
+                    Les chaînes de caractères (String) disposent également
+                    de méthodes comme charAt(), indexOf(), substring(),
+                    split(), toLowerCase() et toUpperCase().
+                    Le DOM (Document Object Model) représente le document
+                    HTML sous forme d'une structure d'objets hiérarchisés.
+                    L'objet window représente la fenêtre du navigateur
+                    et document représente le document HTML. JavaScript
+                    permet d'accéder aux éléments grâce à getElementById(),
+                    getElementsByTagName() et getElementsByClassName().
+                    Il est possible de modifier leur contenu avec innerHTML,
+                    leur classe avec className, leur style avec style,
+                    et leurs attributs avec setAttribute() et getAttribute().
+                    Les événements correspondent aux actions réalisées
+                    par l'utilisateur ou le navigateur : click, dblclick,
+                    mouseover, mouseout, focus, blur, keydown, keyup,
+                    change, submit et load. La méthode addEventListener()
+                    permet d'associer un traitement à un événement.
+                    Enfin, JavaScript peut être utilisé avec les formulaires
+                    pour récupérer les données, vérifier les champs et
+                    contrôler leur soumission. AngularJS est présenté
+                    dans le cours comme un framework JavaScript permettant
+                    de développer des applications Web dynamiques.
+                </p>
+            </details>
+        </section>
+    </main>
+    <footer>
+        <p>Copyright © 2026 WebQuiz</p>
+    </footer>
+</body>
+</html>
