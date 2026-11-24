@@ -7,6 +7,13 @@
     --white: #FFFCFA;
     --cream: #ffffffd2;
     --smt: #ffffff7d;
+    
+    --Background: #151426;
+    --Secondary-background: #211F3B;
+    --Primary: #8B5CF6;
+    --Secondary: #A78BFA;
+    --Accent: #F472B6;
+    --Text: #F8FAFC;
 }
 
 body {
