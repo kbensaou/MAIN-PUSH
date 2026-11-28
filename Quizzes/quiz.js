@@ -1,107 +1,192 @@
-let currentQuestion = 0;
-let score = 0;
-let selectedQuestions = [];
+const NB_QUESTIONS = 10;
+const DUREE_QUIZ = 180;
 
-function startQuiz(language) {
-    selectedQuestions = questions[language];
-
-    currentQuestion = 0;
-    score = 0;
-
-    showQuestion();
+function melanger(tableau) {
+  const copie = [...tableau];
+  for (let i = copie.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copie[i], copie[j]] = [copie[j], copie[i]];
+  }
+  return copie;
 }
 
-function showQuestion() {
-    const quiz = document.getElementById("quiz");
+function startQuiz(cle) {
+  const conteneur = document.getElementById("quiz");
+  const banque = QUESTIONS[cle];
 
-    if (currentQuestion >= selectedQuestions.length) {
-        showResult();
-        return;
+  if (!banque || banque.length === 0) {
+    conteneur.textContent = "Aucune question trouvée pour : " + cle;
+    return;
+  }
+
+  const questions = melanger(banque).slice(0, NB_QUESTIONS);
+
+  let index = 0;
+  let score = 0;
+  let tempsRestant = DUREE_QUIZ;
+  let minuteur = null;
+  let reponses = [];
+
+  function formaterTemps(s) {
+    const m = String(Math.floor(s / 60)).padStart(2, "0");
+    const sec = String(s % 60).padStart(2, "0");
+    return m + ":" + sec;
+  }
+
+  function lancerMinuteur() {
+    minuteur = setInterval(() => {
+      tempsRestant--;
+      const el = document.getElementById("timer");
+      if (el) {
+        el.textContent = formaterTemps(tempsRestant);
+        if (tempsRestant <= 30) el.classList.add("urgent");
+      }
+      if (tempsRestant <= 0) {
+        clearInterval(minuteur);
+        afficherResultat(true);
+      }
+    }, 1000);
+  }
+
+  function afficherQuestion() {
+    const data = questions[index];
+    conteneur.innerHTML = "";
+
+    const entete = document.createElement("div");
+    entete.className = "quiz-top";
+
+    const progression = document.createElement("span");
+    progression.className = "quiz-progress";
+    progression.textContent = "Question " + (index + 1) + " / " + questions.length;
+
+    const timer = document.createElement("span");
+    timer.id = "timer";
+    timer.className = "quiz-timer" + (tempsRestant <= 30 ? " urgent" : "");
+    timer.textContent = formaterTemps(tempsRestant);
+
+    entete.append(progression, timer);
+
+    const barre = document.createElement("div");
+    barre.className = "progress-bar";
+    const remplissage = document.createElement("div");
+    remplissage.className = "progress-fill";
+    remplissage.style.width = (index / questions.length) * 100 + "%";
+    barre.appendChild(remplissage);
+
+    const titre = document.createElement("h3");
+    titre.className = "question";
+    titre.textContent = data.q;
+
+    const liste = document.createElement("div");
+    liste.className = "options";
+
+    const options = data.o.map((texte, i) => ({ texte, correcte: i === data.a }));
+    const optionsMelangees = melanger(options);
+
+    const boutonSuivant = document.createElement("button");
+    boutonSuivant.className = "btn-next";
+    boutonSuivant.textContent = index === questions.length - 1 ? "Voir le résultat" : "Suivant";
+    boutonSuivant.style.display = "none";
+    boutonSuivant.onclick = () => {
+      index++;
+      if (index < questions.length) afficherQuestion();
+      else afficherResultat(false);
+    };
+
+    optionsMelangees.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.textContent = opt.texte;
+
+      btn.onclick = () => {
+        liste.querySelectorAll(".option").forEach((b, k) => {
+          b.disabled = true;
+          if (optionsMelangees[k].correcte) b.classList.add("correct");
+        });
+
+        if (opt.correcte) {
+          score++;
+        } else {
+          btn.classList.add("wrong");
+        }
+
+        reponses.push({
+          q: data.q,
+          choix: opt.texte,
+          bonne: data.o[data.a],
+          ok: opt.correcte,
+        });
+
+        boutonSuivant.style.display = "inline-block";
+      };
+
+      liste.appendChild(btn);
+    });
+
+    conteneur.append(entete, barre, titre, liste, boutonSuivant);
+  }
+
+  function afficherResultat(tempsEcoule) {
+    clearInterval(minuteur);
+    conteneur.innerHTML = "";
+
+    const boite = document.createElement("div");
+    boite.className = "result";
+
+    const titre = document.createElement("h3");
+    titre.textContent = tempsEcoule ? "Temps écoulé !" : "Quiz terminé !";
+
+    const note = document.createElement("p");
+    note.className = "score";
+    note.textContent = "Score : " + score + " / " + questions.length;
+
+    const tempsUtilise = DUREE_QUIZ - tempsRestant;
+    const temps = document.createElement("p");
+    temps.textContent = "Temps utilisé : " + formaterTemps(tempsUtilise);
+
+    boite.append(titre, note, temps);
+
+    const erreurs = reponses.filter((r) => !r.ok);
+    if (erreurs.length > 0) {
+      const sousTitre = document.createElement("h4");
+      sousTitre.textContent = "À revoir :";
+      boite.appendChild(sousTitre);
+
+      erreurs.forEach((r) => {
+        const bloc = document.createElement("div");
+        bloc.className = "review";
+
+        const q = document.createElement("p");
+        q.className = "review-q";
+        q.textContent = r.q;
+
+        const ton = document.createElement("p");
+        ton.className = "review-wrong";
+        ton.textContent = "Ta réponse : " + r.choix;
+
+        const bonne = document.createElement("p");
+        bonne.className = "review-right";
+        bonne.textContent = "Bonne réponse : " + r.bonne;
+
+        bloc.append(q, ton, bonne);
+        boite.appendChild(bloc);
+      });
     }
 
-    const q = selectedQuestions[currentQuestion];
+    const rejouer = document.createElement("button");
+    rejouer.className = "btn-next";
+    rejouer.textContent = "Rejouer";
+    rejouer.onclick = () => startQuiz(cle);
 
-    let html = `
-        <div class="progress">
-            Question ${currentQuestion + 1} / ${selectedQuestions.length}
-        </div>
+    const retour = document.createElement("a");
+    retour.className = "btn-next";
+    retour.href = "quiz-dash.html";
+    retour.textContent = "Retour au dashboard";
 
-        <h3>${q.question}</h3>
+    boite.append(rejouer, retour);
+    conteneur.appendChild(boite);
+  }
 
-        <div class="answers">
-    `;
-
-    q.answers.forEach((answer, index) => {
-        html += `
-            <button class="answer-btn" onclick="checkAnswer(${index})">
-                ${answer}
-            </button>
-        `;
-    });
-
-    html += `</div>`;
-
-    quiz.innerHTML = html;
-}
-
-function checkAnswer(index) {
-    const q = selectedQuestions[currentQuestion];
-    const buttons = document.querySelectorAll(".answer-btn");
-
-    buttons.forEach(button => {
-        button.disabled = true;
-    });
-
-    if (index === q.correct) {
-        score++;
-        buttons[index].classList.add("correct");
-    } else {
-        buttons[index].classList.add("wrong");
-        buttons[q.correct].classList.add("correct");
-    }
-
-    const quiz = document.getElementById("quiz");
-
-    const nextButton = document.createElement("button");
-    nextButton.textContent = "Question suivante";
-    nextButton.className = "next-btn";
-
-    nextButton.addEventListener("click", function () {
-        currentQuestion++;
-        showQuestion();
-    });
-
-    quiz.appendChild(nextButton);
-}
-
-function showResult() {
-    const quiz = document.getElementById("quiz");
-
-    const percentage = Math.round(
-        (score / selectedQuestions.length) * 100
-    );
-
-    quiz.innerHTML = `
-        <div class="result">
-            <h2>Quiz terminé !</h2>
-
-            <p>Ton score : ${score} / ${selectedQuestions.length}</p>
-
-            <h3>${percentage}%</h3>
-
-            <button class="next-btn" onclick="restartQuiz()">
-                Recommencer
-            </button>
-
-            <a href="../index.html" class="home-btn">
-                Retour à l'accueil
-            </a>
-        </div>
-    `;
-}
-
-function restartQuiz() {
-    currentQuestion = 0;
-    score = 0;
-    showQuestion();
+  afficherQuestion();
+  lancerMinuteur();
 }
