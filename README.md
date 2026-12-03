@@ -1,7 +1,7 @@
 # WebQuiz
 
 ## 📌 Présentation
-Le site WebQuiz regroupe les notions essentielles de HTML5, CSS et JavaScript et donne des quizs sur chaque partie pour faciliter la révision et tester vos connaissances.
+Le site WebQuiz regroupe les notions essentielles de HTML5, CSS et JavaScript et donne des quizzes sur chaque partie pour faciliter la révision et tester vos connaissances.
 
 ## 📁 Structure
 ```text
@@ -31,12 +31,12 @@ MAIN-PUSH
 ## 🛠️ Technologies
 - HTML5 : structure et contenu.
 - CSS3 : design et mise en page responsive.
-- javascript : Interactivité avec le site web.
+- Javascript : Interactivité avec le site web.
 
 ## ✨ Fonctionnalités
 - Résumés organisés en trois parties.
 - Accordéons interactifs.
-- Quiz interactive de différents niveaux.
+- Quiz interactif de différents niveaux.
 - Testez vos connaissances.
 
 ## 🚀 Installation
