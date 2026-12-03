@@ -1,0 +1,313 @@
+:root {
+    --primary: #15803d;
+    --primary-dark: #14532d;
+    --bg-cream: #fdfbf7;
+    --card-bg: #ffffff;
+    --text-main: #1c2822;
+    --text-muted: #52635a;
+    --code-bg: #0a1f14;
+    --footer-bg: #052e16;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: #faf6ee;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8e2d5;
+    box-shadow: 0 2px 10px rgba(21, 128, 61, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+    color: #3f5247;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    transform: scale(1.15);
+    color: #052e16;
+    text-decoration-color: var(--primary);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 5%;
+    flex: 1;
+}
+
+.hero-section {
+    text-align: center;
+    background: var(--card-bg);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    border: 1px solid #ede8dd;
+    box-shadow: 0 4px 20px rgba(21, 128, 61, 0.05);
+    margin-bottom: 3rem;
+}
+
+.hero-section h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-section h1 span {
+    color: var(--primary);
+}
+
+.description {
+    max-width: 750px;
+    margin: 0 auto 2rem auto;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    max-width: 550px;
+    margin: 0 auto;
+    gap: 0.5rem;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 0.85rem 1.2rem;
+    background-color: var(--bg-cream);
+    border: 2px solid #d6cfc2;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+}
+
+.search-box button {
+    padding: 0.85rem 1.5rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-box button:hover {
+    background-color: var(--primary-dark);
+}
+
+.modules-section h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #ede8dd;
+    box-shadow: 0 4px 15px rgba(21, 128, 61, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    padding: 1.2rem 1.5rem;
+    color: #fdfbf7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.html-bg { background: linear-gradient(135deg, #15803d, #22c55e); }
+.css-bg  { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+.js-bg   { background: linear-gradient(135deg, #14532d, #16a34a); }
+
+.badge {
+    background: rgba(253, 251, 247, 0.22);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.card-body p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.code-preview {
+    background-color: var(--code-bg);
+    color: #dcfce7;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+}
+
+.code-dots {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 0.6rem;
+}
+
+.code-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.code-dots span:nth-child(1) { background: #ef4444; }
+.code-dots span:nth-child(2) { background: #f59e0b; }
+.code-dots span:nth-child(3) { background: #22c55e; }
+
+.quiz-status {
+    margin-top: auto;
+    background: #f5f2eb;
+    padding: 0.8rem;
+    border-radius: 8px;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.chrono {
+    color: #b45309;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #dfd9cc;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+.card-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #f0ece1;
+    display: flex;
+    gap: 0.8rem;
+}
+
+.card-footer a {
+    flex: 1;
+    text-align: center;
+    padding: 0.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-outline {
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: #f0fdf4;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+footer {
+    background-color: var(--footer-bg);
+    color: #bbf7d0;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    font-size: 0.95rem;
+}
+footer p {
+    margin: 5px 0;
+}

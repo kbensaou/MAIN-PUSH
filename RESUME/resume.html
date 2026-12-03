@@ -18,197 +18,237 @@
         <p class="subtitle">
             Retrouve ici les notions essentielles de ton cours.
         </p>
+
         <section class="summary-section">
             <details>
                 <summary>HTML5 - Structure et contenu des pages Web</summary>
-                <p>
-                    HTML (HyperText Markup Language) est un langage de description
-                    qui permet de structurer et d'organiser le contenu d'une page Web.
-                    Il s'agit d'un langage côté client, interprété par le navigateur.
-                    Une page HTML est un fichier portant l'extension .html ou .htm,
-                    et la page d'accueil d'un site est généralement nommée index.html.
-                    Un document HTML possède une structure de base composée de
-                    &lt;!DOCTYPE html&gt;, &lt;html&gt;, &lt;head&gt; et &lt;body&gt;.
-                    La balise &lt;head&gt; contient les informations de la page
-                    (titre, encodage, liens CSS), tandis que &lt;body&gt; contient
-                    les éléments visibles. Les balises sont des éléments qui
-                    encadrent le contenu : elles peuvent être ouvrantes et
-                    fermantes ou orphelines comme &lt;br&gt; et &lt;img&gt;.
-                    Les attributs, déclarés dans la balise ouvrante, permettent
-                    de personnaliser les éléments. Les balises doivent être
-                    correctement imbriquées et fermées dans l'ordre inverse
-                    de leur ouverture.
-                    Pour organiser le texte, HTML propose les titres
-                    &lt;h1&gt; à &lt;h6&gt;, les paragraphes &lt;p&gt;,
-                    ainsi que les balises de mise en forme comme &lt;b&gt;,
-                    &lt;strong&gt;, &lt;i&gt;, &lt;em&gt;, &lt;u&gt;,
-                    &lt;s&gt;, &lt;sup&gt; et &lt;sub&gt;.
-                    La balise &lt;br&gt; permet un saut de ligne et
-                    &lt;pre&gt; conserve la mise en forme du texte.
-                    Les commentaires s'écrivent avec &lt;!-- --&gt;.
-                    Les conteneurs &lt;div&gt; et &lt;span&gt; servent
-                    à regrouper des éléments.
-                    Les listes sont créées avec &lt;ol&gt; pour les listes
-                    ordonnées et &lt;ul&gt; pour les listes non ordonnées,
-                    chaque élément étant placé dans &lt;li&gt;.
-                    Les images sont insérées avec &lt;img&gt;, principalement
-                    grâce aux attributs src, alt, width et height.
-                    Les liens hypertextes utilisent &lt;a&gt; avec l'attribut
-                    href pour indiquer la destination et target pour choisir
-                    où ouvrir la page.
-                    Les tableaux permettent d'organiser les données en lignes
-                    et colonnes avec &lt;table&gt;, &lt;tr&gt;, &lt;th&gt;
-                    et &lt;td&gt;. Ils peuvent également contenir
-                    &lt;caption&gt;, &lt;thead&gt;, &lt;tbody&gt; et
-                    &lt;tfoot&gt;.
-                    Les formulaires permettent de collecter les informations
-                    des utilisateurs à l'aide de &lt;form&gt;,
-                    &lt;input&gt;, &lt;label&gt;, &lt;textarea&gt;,
-                    &lt;select&gt;, &lt;option&gt; et &lt;button&gt;.
-                    Les attributs importants sont type, name, id, value,
-                    placeholder, required et action. Enfin, HTML5 propose
-                    des balises sémantiques comme &lt;header&gt;,
-                    &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;,
-                    &lt;article&gt;, &lt;aside&gt; et &lt;footer&gt;,
-                    qui permettent de donner un sens précis aux différentes
-                    parties d'une page Web.
-                </p>
+                <div class="summary-content">
+
+                    <div class="notion">
+                        <h3>Structure d'une page</h3>
+                        <div>HTML structure le contenu d'une page. <code>&lt;head&gt;</code> contient les infos (titre, encodage, CSS), <code>&lt;body&gt;</code> contient ce qui est visible.</div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Ma page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bonjour&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="tab">Ma page</div><h1>Bonjour</h1></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Balises et attributs</h3>
+                        <div>Une balise est ouvrante + fermante, ou orpheline (<code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>). Les attributs se mettent dans la balise ouvrante.</div>
+<pre><code>&lt;p class="info"&gt;Texte &lt;strong&gt;important&lt;/strong&gt;&lt;/p&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><p>Texte <strong>important</strong></p></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Texte et listes</h3>
+                        <div>Titres <code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code>, paragraphe <code>&lt;p&gt;</code>, liste ordonnée <code>&lt;ol&gt;</code>, non ordonnée <code>&lt;ul&gt;</code>.</div>
+<pre><code>&lt;h1&gt;Titre&lt;/h1&gt;
+&lt;p&gt;Un paragraphe&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><h1>Titre</h1><p>Un paragraphe</p><ul><li>HTML</li><li>CSS</li></ul></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Images et liens</h3>
+                        <div><code>src</code> = chemin de l'image, <code>alt</code> = texte alternatif, <code>href</code> = destination du lien.</div>
+<pre><code>&lt;img src="logo.png" alt="Logo" width="100"&gt;
+&lt;a href="page2.html"&gt;Page 2&lt;/a&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' rx='16' fill='%2315803d'/%3E%3Ctext x='50' y='58' font-size='22' fill='white' text-anchor='middle' font-family='Arial'%3ELogo%3C/text%3E%3C/svg%3E" alt="Logo" width="100"><br><a href="#" onclick="return false">Page 2</a></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Tableaux</h3>
+                        <div><code>&lt;tr&gt;</code> = ligne, <code>&lt;th&gt;</code> = en-tête, <code>&lt;td&gt;</code> = cellule.</div>
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Note&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Sara&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><table><tr><th>Nom</th><th>Note</th></tr><tr><td>Sara</td><td>16</td></tr></table></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Formulaires</h3>
+                        <div>Collectent les données de l'utilisateur avec <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>.</div>
+<pre><code>&lt;form action="traitement.php"&gt;
+  &lt;label for="nom"&gt;Nom :&lt;/label&gt;
+  &lt;input type="text" id="nom" required&gt;
+  &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><form onsubmit="return false"><label for="nom">Nom :</label><input type="text" id="nom" required><button type="submit">Envoyer</button></form></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Balises sémantiques</h3>
+                        <div>Donnent un sens aux parties de la page : <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</div>
+                        <div class="demo"><div class="demo-body"><div class="sem"><div>header</div><div>nav</div><div class="sem-row"><small>main</small><div>article</div><div>aside</div></div><div>footer</div></div></div></div>
+                    </div>
+
+                </div>
             </details>
         </section>
 
         <section class="summary-section">
             <details>
                 <summary>CSS - Mise en forme et présentation des pages Web</summary>
-                <p>
-                    CSS (Cascading Style Sheets) est un langage de feuilles
-                    de style utilisé pour mettre en forme le contenu HTML.
-                    Il permet de contrôler les couleurs, les polices,
-                    les dimensions, les espacements et la disposition des
-                    éléments. CSS peut être intégré directement dans une
-                    balise avec l'attribut style (inline), dans la balise
-                    &lt;style&gt; du document HTML (interne), ou dans un
-                    fichier externe relié avec &lt;link&gt; (externe).
-                    Une règle CSS se compose d'un sélecteur et d'un bloc
-                    de déclarations contenant des propriétés et leurs valeurs.
-                    Les sélecteurs principaux sont le sélecteur de balise,
-                    de classe (.), d'identifiant (#) et le sélecteur universel (*).
-                    La cascade détermine quelle règle appliquer lorsque
-                    plusieurs déclarations ciblent le même élément.
-                    Les conflits sont résolus notamment selon la priorité,
-                    la spécificité et l'ordre des règles. L'héritage permet
-                    à certaines propriétés, notamment celles du texte,
-                    d'être transmises des éléments parents aux enfants.
-                    Les unités de longueur peuvent être absolues comme px
-                    ou relatives comme %, em, rem et vh.
-                    Les propriétés CSS permettent de personnaliser le texte
-                    avec color, font-family, font-size, font-weight,
-                    text-align et text-decoration. Les listes et les tableaux
-                    peuvent également être mis en forme grâce à list-style,
-                    border, border-collapse, padding et background-color.
-                    Le modèle de boîte (Box Model) représente chaque élément
-                    comme une boîte composée du contenu (content), du
-                    remplissage intérieur (padding), de la bordure (border)
-                    et de la marge extérieure (margin). La propriété
-                    width définit la largeur et height la hauteur.
-                    La propriété display contrôle le comportement d'affichage :
-                    block occupe une ligne, inline reste dans le flux du texte,
-                    inline-block combine les deux comportements et none
-                    masque complètement l'élément. La propriété position
-                    permet de placer les éléments avec static, relative,
-                    absolute et fixed. Le flottement (float) permet de
-                    positionner un élément à gauche ou à droite.
+                <div class="summary-content">
 
-                    Flexbox facilite la disposition des éléments dans un
-                    conteneur grâce à display: flex, justify-content,
-                    align-items, flex-direction, flex-wrap et gap.
-                    Les pseudo-classes permettent d'appliquer un style
-                    selon l'état d'un élément : :link, :visited, :hover,
-                    :active et :focus.
-                    Enfin, le Responsive Design permet d'adapter une page
-                    aux différentes tailles d'écran grâce aux Media Queries
-                    avec @media. Bootstrap est un framework CSS open-source
-                    qui facilite la création d'interfaces modernes et
-                    responsives en proposant des composants et des classes
-                    prédéfinis.
-                </p>
+                    <div class="notion">
+                        <h3>Intégrer le CSS</h3>
+                        <div>Trois façons : inline (attribut <code>style</code>), interne (<code>&lt;style&gt;</code>) ou externe (fichier relié avec <code>&lt;link&gt;</code>).</div>
+<pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="row"><div class="mini"><small>Sans CSS</small><span style="font-family:serif;color:#000">Titre</span></div><div class="mini"><small>Avec style.css</small><div style="color:#14532d;background:#dcfce7;text-align:center;font-size:22px;font-weight:700;padding:10px;border-radius:10px">Titre</div></div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Règles et sélecteurs</h3>
+                        <div>Une règle = un sélecteur + des déclarations (propriété: valeur). Sélecteurs : balise, classe (<code>.</code>), id (<code>#</code>), universel (<code>*</code>).</div>
+<pre><code>p      { color: blue; }
+.carte { padding: 10px; }
+#menu  { width: 200px; }
+*      { margin: 0; }</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="row"><div class="mini"><small>p</small><span style="color:blue">Texte en bleu</span></div><div class="mini"><small>.carte</small><div style="padding:10px;background:#fff7ed;border:1px solid #fdba74">Carte avec padding</div></div><div class="mini"><small>#menu</small><div style="width:200px;max-width:100%;padding:6px 10px;background:#dcfce7">Menu de 200px</div></div><div class="mini"><small>*</small>Tous les éléments : marge 0</div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Box Model</h3>
+                        <div>Chaque élément est une boîte : content → padding → border → margin.</div>
+<pre><code>.boite {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid black;
+  margin: 15px;
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="bm-margin"><div class="bm-border"><div class="bm-content">content</div></div></div><div class="legend"><span style="background:#fed7aa">margin</span><span style="background:#000;color:#fff">border</span><span style="background:#bbf7d0">padding</span><span style="background:#bfdbfe">content</span></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>display et position</h3>
+                        <div><code>display</code> : block, inline, inline-block, none. <code>position</code> : static, relative, absolute, fixed.</div>
+<pre><code>.cache { display: none; }
+.badge { position: absolute; top: 0; right: 0; }</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="pos"><span class="badge">badge</span>Conteneur en position: relative, le badge est en absolute (haut à droite)</div><div style="margin-top:10px;color:var(--text-muted)">display: none : l'élément est masqué, rien ne s'affiche.</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Flexbox</h3>
+                        <div>Dispose les éléments d'un conteneur facilement.</div>
+<pre><code>.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="fx"><div>1</div><div style="padding:22px 18px">2</div><div>3</div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Pseudo-classes et Responsive</h3>
+                        <div><code>:hover</code>, <code>:focus</code>, <code>:active</code> changent le style selon l'état. Les Media Queries (<code>@media</code>) adaptent la page à la taille de l'écran. Bootstrap est un framework CSS prêt à l'emploi.</div>
+<pre><code>a:hover { color: red; }
+
+@media screen and (max-width: 768px) {
+  .container { width: 100%; }
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><a class="hv" href="#" onclick="return false">Passe la souris sur ce lien</a><div style="margin-top:12px"><div class="bar" style="width:50%">Écran large : width 50%</div><div class="bar" style="width:100%;margin-top:6px">Petit écran (max 768px) : width 100%</div></div></div></div>
+                    </div>
+
+                </div>
             </details>
         </section>
 
         <section class="summary-section">
             <details>
                 <summary>JavaScript - Programmation et interactivité</summary>
-                <p>
-                    JavaScript est un langage de script côté client, exécuté
-                    par le navigateur, qui permet de rendre les pages Web
-                    interactives et dynamiques. Il complète HTML, qui structure
-                    le contenu, et CSS, qui assure sa présentation.
-                    JavaScript permet notamment de manipuler le contenu HTML,
-                    gérer les événements, contrôler les formulaires et effectuer
-                    des traitements logiques. Le code peut être intégré dans
-                    une page HTML avec &lt;script&gt; ou placé dans un fichier
-                    externe portant l'extension .js. L'attribut defer permet
-                    de charger le script en parallèle et de l'exécuter après
-                    l'analyse du HTML, tandis que async convient aux scripts
-                    indépendants. Les commentaires s'écrivent avec // pour
-                    une seule ligne et /* */ pour plusieurs lignes.
-                    Une variable permet de stocker une valeur qui peut changer
-                    pendant l'exécution du programme. Elle se déclare avec
-                    var ou let, tandis que const sert à déclarer une constante
-                    dont la réaffectation est interdite. JavaScript utilise
-                    un typage dynamique : les principaux types comprennent
-                    Number, String, Boolean, Undefined, Null et Object.
-                    Les opérateurs permettent d'effectuer des calculs,
-                    des comparaisons et des opérations logiques.
-                    Les boîtes de dialogue alert(), confirm() et prompt()
-                    permettent respectivement d'afficher un message,
-                    demander une confirmation et saisir une information.
-                    Les structures conditionnelles permettent de prendre
-                    des décisions : if, else if, else et switch/case.
-                    Les structures répétitives permettent de répéter des
-                    instructions : for et while. Les instructions break
-                    et continue permettent respectivement d'interrompre
-                    une boucle et de passer à l'itération suivante.
-                    Une fonction est un sous-programme contenant des
-                    instructions exécutées lors de son appel. Elle se
-                    déclare avec function, peut recevoir des paramètres
-                    et retourner une valeur grâce à return. Une fonction
-                    anonyme est une fonction sans nom. La récursivité
-                    correspond à une fonction qui s'appelle elle-même
-                    et qui doit posséder une condition d'arrêt.
-                    Les tableaux (Array) permettent de stocker plusieurs
-                    valeurs dans une même variable. Chaque élément possède
-                    un indice qui commence à 0. La propriété length retourne
-                    le nombre d'éléments. Les méthodes sort(), reverse(),
-                    join() et forEach() permettent respectivement de trier,
-                    inverser, réunir et parcourir les éléments d'un tableau.
-                    Les chaînes de caractères (String) disposent également
-                    de méthodes comme charAt(), indexOf(), substring(),
-                    split(), toLowerCase() et toUpperCase().
-                    Le DOM (Document Object Model) représente le document
-                    HTML sous forme d'une structure d'objets hiérarchisés.
-                    L'objet window représente la fenêtre du navigateur
-                    et document représente le document HTML. JavaScript
-                    permet d'accéder aux éléments grâce à getElementById(),
-                    getElementsByTagName() et getElementsByClassName().
-                    Il est possible de modifier leur contenu avec innerHTML,
-                    leur classe avec className, leur style avec style,
-                    et leurs attributs avec setAttribute() et getAttribute().
-                    Les événements correspondent aux actions réalisées
-                    par l'utilisateur ou le navigateur : click, dblclick,
-                    mouseover, mouseout, focus, blur, keydown, keyup,
-                    change, submit et load. La méthode addEventListener()
-                    permet d'associer un traitement à un événement.
-                    Enfin, JavaScript peut être utilisé avec les formulaires
-                    pour récupérer les données, vérifier les champs et
-                    contrôler leur soumission. AngularJS est présenté
-                    dans le cours comme un framework JavaScript permettant
-                    de développer des applications Web dynamiques.
-                </p>
+                <div class="summary-content">
+
+                    <div class="notion">
+                        <h3>Intégrer JavaScript</h3>
+                        <div>Langage côté client qui rend la page interactive. Se place dans <code>&lt;script&gt;</code> ou dans un fichier <code>.js</code>.</div>
+<pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><button onclick="this.nextElementSibling.textContent='La page réagit grâce à app.js'">Clique ici</button> <span>La page est statique</span></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Variables</h3>
+                        <div><code>let</code> / <code>var</code> : valeur modifiable. <code>const</code> : constante. Types : Number, String, Boolean, Undefined, Null, Object.</div>
+<pre><code>let age = 20;
+const nom = "Sara";</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="console">age : 20 (Number)<br>nom : "Sara" (String)</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Conditions et boucles</h3>
+                        <div><code>if / else</code>, <code>switch</code> pour décider ; <code>for</code> et <code>while</code> pour répéter.</div>
+<pre><code>if (note &gt;= 10) {
+  alert("Admis");
+} else {
+  alert("Refusé");
+}
+
+for (let i = 0; i &lt; 5; i++) {
+  console.log(i);
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="row"><div class="mini"><small>note =</small><input type="number" value="15" oninput="this.parentNode.querySelector('b').textContent = this.value >= 10 ? 'Admis' : 'Refusé'"> <b>Admis</b></div><div class="mini"><small>boucle for</small><div class="console">0 1 2 3 4</div></div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Fonctions</h3>
+                        <div>Sous-programme avec <code>function</code>, des paramètres et <code>return</code>.</div>
+<pre><code>function somme(a, b) {
+  return a + b;
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="console">somme(2, 3)  →  5</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Tableaux</h3>
+                        <div>L'indice commence à 0, <code>length</code> donne la taille. Méthodes : <code>sort()</code>, <code>reverse()</code>, <code>join()</code>, <code>forEach()</code>.</div>
+<pre><code>let t = [3, 1, 2];
+t.sort();
+console.log(t.length);</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="console">t après sort() : [1, 2, 3]<br>t.length : 3</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>DOM</h3>
+                        <div>Le DOM représente la page en objets. On accède aux éléments avec <code>getElementById()</code> et on modifie avec <code>innerHTML</code>, <code>style</code>, <code>className</code>.</div>
+<pre><code>let titre = document.getElementById("titre");
+titre.innerHTML = "Nouveau titre";
+titre.style.color = "green";</code></pre>
+                        <div class="demo"><div class="demo-body"><div id="titre" style="font-size:22px;font-weight:700;margin-bottom:10px">Ancien titre</div><button onclick="var t=document.getElementById('titre');t.innerHTML='Nouveau titre';t.style.color='green'">Exécuter</button></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Événements</h3>
+                        <div><code>click</code>, <code>mouseover</code>, <code>keydown</code>, <code>change</code>, <code>submit</code>, <code>load</code>… On les associe à un traitement avec <code>addEventListener()</code>.</div>
+<pre><code>document.getElementById("btn")
+  .addEventListener("click", function () {
+    alert("Bouton cliqué !");
+  });</code></pre>
+                        <div class="demo"><div class="demo-body"><button id="btn" onclick="this.nextElementSibling.style.display='inline-block'">Clique</button> <span class="fake-alert" style="display:none;margin-left:12px">Bouton cliqué !</span></div></div>
+                    </div>
+
+                </div>
             </details>
         </section>
-    </main>
-    <footer>
-        <p>Copyright © 2026 WebQuiz</p>
-    </footer>
+    </main><footer>
+    <p>
+        Ibtihal Elbadaoui <br>
+        Elsaoud Khadija <br>
+        Bouhou Manar<br>
+        &copy; 2026 WebQuiz
+    </p>
+</footer>
 </body>
 </html>
