@@ -212,6 +212,40 @@ function startQuiz(cle) {
       });
     }
 
+    // AJOUT : Afficher les questions non répondues si le temps est écoulé
+    if (tempsEcoule) {
+      const nonRepondues = questions.filter((question) =>
+        !reponses.some((reponse) => reponse.q === question.q)
+      );
+
+      if (nonRepondues.length > 0) {
+        const sousTitre = document.createElement("h4");
+        sousTitre.textContent = "Questions non répondues :";
+        boite.appendChild(sousTitre);
+
+        nonRepondues.forEach((question) => {
+          const bloc = document.createElement("div");
+          bloc.className = "review";
+
+          const ligne = document.createElement("div");
+          ligne.className = "review-question-line";
+
+          const q = document.createElement("p");
+          q.className = "review-q";
+          q.textContent = question.q;
+
+          const label = document.createElement("span");
+          label.className = "badge-unanswered";
+          label.textContent = "Non répondue";
+
+          ligne.append(q, label);
+          bloc.appendChild(ligne);
+
+          boite.appendChild(bloc);
+        });
+      }
+    }
+
     const rejouer = document.createElement("button");
     rejouer.className = "btn-next";
     rejouer.textContent = "Rejouer";
