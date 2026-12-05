@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résumé HTML - WebQuiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="back-link">←</a>
+        <h1>Résumé HTML</h1>
+    </header>
+
+    <main class="container">
+        <h2>Résumé HTML5</h2>
+        <p class="subtitle">
+            Retrouve ici les notions essentielles de ton cours HTML.
+        </p>
+
+        <section class="summary-section">
+            <details open>
+                <summary>HTML5 - Structure et contenu des pages Web</summary>
+                <div class="summary-content">
+
+                    <div class="notion">
+                        <h3>Structure d'une page</h3>
+                        <div>HTML structure le contenu d'une page. <code>&lt;head&gt;</code> contient les infos (titre, encodage, CSS), <code>&lt;body&gt;</code> contient ce qui est visible.</div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Ma page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bonjour&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="tab">Ma page</div><h1>Bonjour</h1></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Balises et attributs</h3>
+                        <div>Une balise est ouvrante + fermante, ou orpheline (<code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>). Les attributs se mettent dans la balise ouvrante.</div>
+<pre><code>&lt;p class="info"&gt;Texte &lt;strong&gt;important&lt;/strong&gt;&lt;/p&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><p>Texte <strong>important</strong></p></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Texte et listes</h3>
+                        <div>Titres <code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code>, paragraphe <code>&lt;p&gt;</code>, liste ordonnée <code>&lt;ol&gt;</code>, non ordonnée <code>&lt;ul&gt;</code>.</div>
+<pre><code>&lt;h1&gt;Titre&lt;/h1&gt;
+&lt;p&gt;Un paragraphe&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><h1>Titre</h1><p>Un paragraphe</p><ul><li>HTML</li><li>CSS</li></ul></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Images et liens</h3>
+                        <div><code>src</code> = chemin de l'image, <code>alt</code> = texte alternatif, <code>href</code> = destination du lien.</div>
+<pre><code>&lt;img src="logo.png" alt="Logo" width="100"&gt;
+&lt;a href="page2.html"&gt;Page 2&lt;/a&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' rx='16' fill='%2315803d'/%3E%3Ctext x='50' y='58' font-size='22' fill='white' text-anchor='middle' font-family='Arial'%3ELogo%3C/text%3E%3C/svg%3E" alt="Logo" width="100"><br><a href="#" onclick="return false">Page 2</a></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Tableaux</h3>
+                        <div><code>&lt;tr&gt;</code> = ligne, <code>&lt;th&gt;</code> = en-tête, <code>&lt;td&gt;</code> = cellule.</div>
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Note&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Sara&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><table><tr><th>Nom</th><th>Note</th></tr><tr><td>Sara</td><td>16</td></tr></table></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Formulaires</h3>
+                        <div>Collectent les données de l'utilisateur avec <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>.</div>
+<pre><code>&lt;form action="traitement.php"&gt;
+  &lt;label for="nom"&gt;Nom :&lt;/label&gt;
+  &lt;input type="text" id="nom" required&gt;
+  &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><form onsubmit="return false"><label for="nom">Nom :</label><input type="text" id="nom" required><button type="submit">Envoyer</button></form></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Balises sémantiques</h3>
+                        <div>Donnent un sens aux parties de la page : <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</div>
+                        <div class="demo"><div class="demo-body"><div class="sem"><div>header</div><div>nav</div><div class="sem-row"><small>main</small><div>article</div><div>aside</div></div><div>footer</div></div></div></div>
+                    </div>
+
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Ibtihal Elbadaoui <br>
+            Bensaoud Khadija <br>
+            Bouhou Manar<br>
+            &copy; 2026 WebQuiz
+        </p>
+    </footer>
+
+</body>
+</html>

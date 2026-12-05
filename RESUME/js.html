@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résumé JavaScript - WebQuiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="back-link">←</a>
+        <h1>Résumé JavaScript</h1>
+    </header>
+
+    <main class="container">
+        <h2>Résumé JavaScript</h2>
+        <p class="subtitle">
+            Retrouve ici les notions essentielles de ton cours JavaScript.
+        </p>
+
+        <section class="summary-section">
+            <details open>
+                <summary>JavaScript - Programmation et interactivité</summary>
+                <div class="summary-content">
+
+                    <div class="notion">
+                        <h3>Intégrer JavaScript</h3>
+                        <div>Langage côté client qui rend la page interactive. Se place dans <code>&lt;script&gt;</code> ou dans un fichier <code>.js</code>.</div>
+<pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><button onclick="this.nextElementSibling.textContent='La page réagit grâce à app.js'">Clique ici</button> <span>La page est statique</span></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Variables</h3>
+                        <div><code>let</code> / <code>var</code> : valeur modifiable. <code>const</code> : constante. Types : Number, String, Boolean, Undefined, Null, Object.</div>
+<pre><code>let age = 20;
+const nom = "Sara";</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="console">age : 20 (Number)<br>nom : "Sara" (String)</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Conditions et boucles</h3>
+                        <div><code>if / else</code>, <code>switch</code> pour décider ; <code>for</code> et <code>while</code> pour répéter.</div>
+<pre><code>if (note &gt;= 10) {
+  alert("Admis");
+} else {
+  alert("Refusé");
+}
+
+for (let i = 0; i &lt; 5; i++) {
+  console.log(i);
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="row"><div class="mini"><small>note =</small><input type="number" value="15" oninput="this.parentNode.querySelector('b').textContent = this.value >= 10 ? 'Admis' : 'Refusé'"> <b>Admis</b></div><div class="mini"><small>boucle for</small><div class="console">0 1 2 3 4</div></div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Fonctions</h3>
+                        <div>Sous-programme avec <code>function</code>, des paramètres et <code>return</code>.</div>
+<pre><code>function somme(a, b) {
+  return a + b;
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="console">somme(2, 3) → 5</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Tableaux</h3>
+                        <div>L'indice commence à 0, <code>length</code> donne la taille. Méthodes : <code>sort()</code>, <code>reverse()</code>, <code>join()</code>, <code>forEach()</code>.</div>
+<pre><code>let t = [3, 1, 2];
+t.sort();
+console.log(t.length);</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="console">t après sort() : [1, 2, 3]<br>t.length : 3</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>DOM</h3>
+                        <div>Le DOM représente la page en objets. On accède aux éléments avec <code>getElementById()</code> et on modifie avec <code>innerHTML</code>, <code>style</code>, <code>className</code>.</div>
+<pre><code>let titre = document.getElementById("titre");
+titre.innerHTML = "Nouveau titre";
+titre.style.color = "green";</code></pre>
+                        <div class="demo"><div class="demo-body"><div id="titre" style="font-size:22px;font-weight:700;margin-bottom:10px">Ancien titre</div><button onclick="var t=document.getElementById('titre');t.innerHTML='Nouveau titre';t.style.color='green'">Exécuter</button></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Événements</h3>
+                        <div><code>click</code>, <code>mouseover</code>, <code>keydown</code>, <code>change</code>, <code>submit</code>, <code>load</code>… On les associe à un traitement avec <code>addEventListener()</code>.</div>
+<pre><code>document.getElementById("btn")
+  .addEventListener("click", function () {
+    alert("Bouton cliqué !");
+  });</code></pre>
+                        <div class="demo"><div class="demo-body"><button id="btn" onclick="this.nextElementSibling.style.display='inline-block'">Clique</button> <span class="fake-alert" style="display:none;margin-left:12px">Bouton cliqué !</span></div></div>
+                    </div>
+
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Ibtihal Elbadaoui <br>
+            Bensaoud Khadija <br>
+            Bouhou Manar<br>
+            &copy; 2026 WebQuiz
+        </p>
+    </footer>
+
+</body>
+</html>

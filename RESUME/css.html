@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résumé CSS - WebQuiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="back-link">←</a>
+        <h1>Résumé CSS</h1>
+    </header>
+
+    <main class="container">
+        <h2>Résumé CSS3</h2>
+        <p class="subtitle">
+            Retrouve ici les notions essentielles de ton cours CSS.
+        </p>
+
+        <section class="summary-section">
+            <details open>
+                <summary>CSS - Mise en forme et présentation des pages Web</summary>
+                <div class="summary-content">
+
+                    <div class="notion">
+                        <h3>Intégrer le CSS</h3>
+                        <div>Trois façons : inline (attribut <code>style</code>), interne (<code>&lt;style&gt;</code>) ou externe (fichier relié avec <code>&lt;link&gt;</code>).</div>
+<pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="row"><div class="mini"><small>Sans CSS</small><span style="font-family:serif;color:#000">Titre</span></div><div class="mini"><small>Avec style.css</small><div style="color:#14532d;background:#dcfce7;text-align:center;font-size:22px;font-weight:700;padding:10px;border-radius:10px">Titre</div></div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Règles et sélecteurs</h3>
+                        <div>Une règle = un sélecteur + des déclarations (propriété: valeur). Sélecteurs : balise, classe (<code>.</code>), id (<code>#</code>), universel (<code>*</code>).</div>
+<pre><code>p      { color: blue; }
+.carte { padding: 10px; }
+#menu  { width: 200px; }
+*      { margin: 0; }</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="row"><div class="mini"><small>p</small><span style="color:blue">Texte en bleu</span></div><div class="mini"><small>.carte</small><div style="padding:10px;background:#fff7ed;border:1px solid #fdba74">Carte avec padding</div></div><div class="mini"><small>#menu</small><div style="width:200px;max-width:100%;padding:6px 10px;background:#dcfce7">Menu de 200px</div></div><div class="mini"><small>*</small>Tous les éléments : marge 0</div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Box Model</h3>
+                        <div>Chaque élément est une boîte : content → padding → border → margin.</div>
+<pre><code>.boite {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid black;
+  margin: 15px;
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="bm-margin"><div class="bm-border"><div class="bm-content">content</div></div></div><div class="legend"><span style="background:#fed7aa">margin</span><span style="background:#000;color:#fff">border</span><span style="background:#bbf7d0">padding</span><span style="background:#bfdbfe">content</span></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>display et position</h3>
+                        <div><code>display</code> : block, inline, inline-block, none. <code>position</code> : static, relative, absolute, fixed.</div>
+<pre><code>.cache { display: none; }
+.badge { position: absolute; top: 0; right: 0; }</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="pos"><span class="badge">badge</span>Conteneur en position: relative, le badge est en absolute (haut à droite)</div><div style="margin-top:10px;color:var(--text-muted)">display: none : l'élément est masqué, rien ne s'affiche.</div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Flexbox</h3>
+                        <div>Dispose les éléments d'un conteneur facilement.</div>
+<pre><code>.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><div class="fx"><div>1</div><div style="padding:22px 18px">2</div><div>3</div></div></div></div>
+                    </div>
+
+                    <div class="notion">
+                        <h3>Pseudo-classes et Responsive</h3>
+                        <div><code>:hover</code>, <code>:focus</code>, <code>:active</code> changent le style selon l'état. Les Media Queries (<code>@media</code>) adaptent la page à la taille de l'écran. Bootstrap est un framework CSS prêt à l'emploi.</div>
+<pre><code>a:hover { color: red; }
+
+@media screen and (max-width: 768px) {
+  .container { width: 100%; }
+}</code></pre>
+                        <div class="demo"><div class="demo-body"><a class="hv" href="#" onclick="return false">Passe la souris sur ce lien</a><div style="margin-top:12px"><div class="bar" style="width:50%">Écran large : width 50%</div><div class="bar" style="width:100%;margin-top:6px">Petit écran (max 768px) : width 100%</div></div></div></div>
+                    </div>
+
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Ibtihal Elbadaoui <br>
+            Bensaoud Khadija <br>
+            Bouhou Manar<br>
+            &copy; 2026 WebQuiz
+        </p>
+    </footer>
+    
+</body>
+</html>
