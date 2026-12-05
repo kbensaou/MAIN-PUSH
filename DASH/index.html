@@ -37,6 +37,7 @@
             <h2>Nos Modules d'Apprentissage</h2>
 
             <div class="cards-grid" id="cardsContainer">
+
                 <div class="card" data-title="html structure balises">
                     <div class="card-header html-bg">
                         <h3>HTML5</h3>
@@ -60,7 +61,7 @@
                                 <span class="chrono">⏱ 03:00</span>
                             </div>
                             <div class="progress-bar">
-                                <div class="progress-fill" style="width: 75%;"></div>
+                                <div class="progress-fill" id="htmlProgress"></div>
                             </div>
                         </div>
                     </div>
@@ -95,7 +96,7 @@
                                 <span class="chrono">⏱ 03:00</span>
                             </div>
                             <div class="progress-bar">
-                                <div class="progress-fill" style="width: 40%;"></div>
+                                <div class="progress-fill" id="cssProgress"></div>
                             </div>
                         </div>
                     </div>
@@ -129,7 +130,7 @@ btn.addEventListener('click', () => {
                                 <span class="chrono">⏱ 03:00</span>
                             </div>
                             <div class="progress-bar">
-                                <div class="progress-fill" style="width: 15%;"></div>
+                                <div class="progress-fill" id="jsProgress"></div>
                             </div>
                         </div>
                     </div>
@@ -173,6 +174,38 @@ btn.addEventListener('click', () => {
         }
 
         searchInput.addEventListener('keyup', filterContent);
+
+        function updateProgression() {
+            const results = JSON.parse(
+                localStorage.getItem('webquiz_results') || '{}'
+            );
+
+            const modules = ['html', 'css', 'js'];
+
+            modules.forEach(module => {
+                const quizzes = Object.values(results[module] || {});
+
+                const totalCorrect = quizzes.reduce(
+                    (sum, quiz) => sum + quiz.score, 0
+                );
+
+                const totalQuestions = quizzes.reduce(
+                    (sum, quiz) => sum + quiz.total, 0
+                );
+
+                const percentage = totalQuestions > 0
+                    ? (totalCorrect / totalQuestions) * 100
+                    : 0;
+
+                const progressBar = document.getElementById(module + 'Progress');
+
+                if (progressBar) {
+                    progressBar.style.width = percentage + '%';
+                }
+            });
+        }
+
+        updateProgression();
     </script>
 
 </body>

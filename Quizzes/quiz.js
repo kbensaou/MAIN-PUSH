@@ -10,6 +10,21 @@ function melanger(tableau) {
   return copie;
 }
 
+function saveQuizResult(module, quizId, score, totalQuestions) {
+  let results = JSON.parse(
+    localStorage.getItem("webquiz_results") || "{}"
+  );
+
+  results[module] = results[module] || {};
+
+  results[module][quizId] = {
+    score: score,
+    total: totalQuestions
+  };
+
+  localStorage.setItem("webquiz_results", JSON.stringify(results));
+}
+
 function startQuiz(cle) {
   const conteneur = document.getElementById("quiz");
   const banque = QUESTIONS[cle];
@@ -26,6 +41,7 @@ function startQuiz(cle) {
   let tempsRestant = DUREE_QUIZ;
   let minuteur = null;
   let reponses = [];
+  let resultatEnregistre = false;
 
   function formaterTemps(s) {
     const m = String(Math.floor(s / 60)).padStart(2, "0");
@@ -37,10 +53,12 @@ function startQuiz(cle) {
     minuteur = setInterval(() => {
       tempsRestant--;
       const el = document.getElementById("timer");
+
       if (el) {
         el.textContent = formaterTemps(tempsRestant);
         if (tempsRestant <= 30) el.classList.add("urgent");
       }
+
       if (tempsRestant <= 0) {
         clearInterval(minuteur);
         afficherResultat(true);
@@ -68,10 +86,13 @@ function startQuiz(cle) {
 
     const barre = document.createElement("div");
     barre.className = "progress-bar";
+
     const remplissage = document.createElement("div");
     remplissage.className = "progress-fill";
-    remplissage.style.width =
-    ((index + 1) / questions.length) * 100 + "%";
+    remplissage.style.width = ((index + 1) / questions.length) * 100 + "%";
+
+    barre.appendChild(remplissage);
+
     const titre = document.createElement("h3");
     titre.className = "question";
     titre.textContent = data.q;
@@ -79,13 +100,18 @@ function startQuiz(cle) {
     const liste = document.createElement("div");
     liste.className = "options";
 
-    const options = data.o.map((texte, i) => ({ texte, correcte: i === data.a }));
+    const options = data.o.map((texte, i) => ({
+      texte,
+      correcte: i === data.a
+    }));
+
     const optionsMelangees = melanger(options);
 
     const boutonSuivant = document.createElement("button");
     boutonSuivant.className = "btn-next";
     boutonSuivant.textContent = index === questions.length - 1 ? "Voir le résultat" : "Suivant";
     boutonSuivant.style.display = "none";
+
     boutonSuivant.onclick = () => {
       index++;
       if (index < questions.length) afficherQuestion();
@@ -113,7 +139,7 @@ function startQuiz(cle) {
           q: data.q,
           choix: opt.texte,
           bonne: data.o[data.a],
-          ok: opt.correcte,
+          ok: opt.correcte
         });
 
         boutonSuivant.style.display = "inline-block";
@@ -126,7 +152,19 @@ function startQuiz(cle) {
   }
 
   function afficherResultat(tempsEcoule) {
+    if (resultatEnregistre) return;
+    resultatEnregistre = true;
+
     clearInterval(minuteur);
+    
+    const module = cle.toLowerCase().startsWith("html")
+      ? "html"
+      : cle.toLowerCase().startsWith("css")
+        ? "css"
+        : "js";
+
+    saveQuizResult(module, cle, score, questions.length);
+
     conteneur.innerHTML = "";
 
     const boite = document.createElement("div");
@@ -146,6 +184,7 @@ function startQuiz(cle) {
     boite.append(titre, note, temps);
 
     const erreurs = reponses.filter((r) => !r.ok);
+
     if (erreurs.length > 0) {
       const sousTitre = document.createElement("h4");
       sousTitre.textContent = "À revoir :";
