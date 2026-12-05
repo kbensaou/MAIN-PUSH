@@ -156,13 +156,14 @@ function startQuiz(cle) {
     resultatEnregistre = true;
 
     clearInterval(minuteur);
-    
-    const module = cle.toLowerCase().startsWith("html")
-      ? "html"
-      : cle.toLowerCase().startsWith("css")
-        ? "css"
-        : "js";
 
+   const module = cle.startsWith("html")
+    ? "html"
+    : cle.startsWith("css")
+      ? "css"
+      : cle.startsWith("js")
+        ? "js"
+        : "web";
     saveQuizResult(module, cle, score, questions.length);
 
     conteneur.innerHTML = "";
