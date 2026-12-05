@@ -15,7 +15,7 @@
     <main>
     <section class="board">
         <h2><u>Quizzes</u></h2>
-        <article class="card">
+        <article class="card" data-language="html">
             <h2>HTML</h2>
             <div class="mini-cards">
                 <a class="mini-card" href="html-quiz.html">Débutant</a>
@@ -23,7 +23,7 @@
                 <a class="mini-card" href="html-quiz3.html">Avancé</a>
             </div>
         </article>
-        <article class="card">
+        <article class="card" data-language="css">
             <h2>CSS</h2>
             <div class="mini-cards">
                 <a class="mini-card" href="css-quiz.html">Débutant</a>
@@ -32,7 +32,7 @@
             </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-language="js">
             <h2>JavaScript</h2>
             <div class="mini-cards">
                 <a class="mini-card" href="js-quiz.html">Débutant</a>
@@ -41,7 +41,7 @@
             </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-language="web">
             <h2>Web Complet</h2>
             <div class="mini-cards2">
                 <a class="mini-card" href="web-complet.html">Quiz complet sur le WEB</a>
@@ -58,5 +58,32 @@
         &copy; 2026 WebQuiz
     </p>
 </footer>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const selectedLanguage = params.get('lang');
+    const languageCards = document.querySelectorAll('.board .card[data-language]');
+    
+    if (selectedLanguage) {
+        languageCards.forEach(card => {
+            if (card.dataset.language === selectedLanguage) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        const languageNames = {
+            html: 'HTML',
+            css: 'CSS',
+            js: 'JavaScript'
+        };
+
+        const boardTitle = document.querySelector('.board > h2');
+
+        if (languageNames[selectedLanguage] && boardTitle) {
+            boardTitle.textContent = 'Quiz ' + languageNames[selectedLanguage];
+        }
+    }
+</script>
 </body> 
 </html>
