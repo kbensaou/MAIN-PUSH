@@ -7,44 +7,53 @@
     <link rel="stylesheet" href="styledash.css">
 </head>
 <body>
+
     <header class="navbar">
         <div class="logo">Web<span>Quiz</span></div>
         <nav class="nav-links">
             <a href="index.html" class="active">ACCUEIL</a>
-            <a href="RESUME/resume.html">RESUME</a>
-            <a href="Quizzes/quiz-dash.html">QUIZ</a>
+            <a href="../RESUME/resume.html">RESUME</a>
+            <a href="../Quizzes/quiz-dash.html">QUIZ</a>
         </nav>
     </header>
-    <main class="container">        
+
+    <main class="container">
+
         <section id="accueil" class="hero-section">
             <h1>Bienvenue sur <span>WebQuiz</span></h1>
             <p class="description">
-                Votre plateforme interactive pour apprendre le développement web : 
-                retrouvez des <strong>résumés de cours</strong> (HTML, CSS, JS) accompagnés d'exemples de code concrets, 
+                Votre plateforme interactive pour apprendre le développement web :
+                retrouvez des <strong>résumés de cours</strong> (HTML, CSS, JS) accompagnés d'exemples de code concrets,
                 ainsi que des <strong>quiz chronométrés</strong> avec barre de progression pour tester vos connaissances.
             </p>
+
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="Rechercher un cours ou un quiz (ex: HTML, Flexbox, JS)...">
                 <button type="button" onclick="filterContent()">Rechercher</button>
             </div>
         </section>
+
         <section id="resumer" class="modules-section">
             <h2>Nos Modules d'Apprentissage</h2>
-            <div class="cards-grid" id="cardsContainer">                
+
+            <div class="cards-grid" id="cardsContainer">
                 <div class="card" data-title="html structure balises">
                     <div class="card-header html-bg">
                         <h3>HTML5</h3>
                         <span class="badge">Structure</span>
                     </div>
+
                     <div class="card-body">
-                        <p>Apprenez les bases du web, les balises sémantiques et la structure d'une page.</p>                        
-                       <div class="code-preview">
+                        <p>Apprenez les bases du web, les balises sémantiques et la structure d'une page.</p>
+
+                        <div class="code-preview">
                             <div class="code-dots"><span></span><span></span><span></span></div>
 <pre><code>&lt;article&gt;
   &lt;h1&gt;Titre&lt;/h1&gt;
   &lt;p&gt;Contenu...&lt;/p&gt;
 &lt;/article&gt;</code></pre>
                         </div>
+
                         <div class="quiz-status">
                             <div class="quiz-info">
                                 <span>Progression Quiz</span>
@@ -55,18 +64,22 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="card-footer">
-                        <a href="RESUME/html.html" class="btn-outline">Voir Résumé</a>
-                        <a href="Quizzes/quiz-dash.html" class="btn-primary">Lancer Quiz</a>
+                        <a href="../RESUME/html.html" class="btn-outline">Voir Résumé</a>
+                        <a href="../Quizzes/quiz-dash.html" class="btn-primary">Lancer Quiz</a>
                     </div>
                 </div>
+
                 <div class="card" data-title="css design flexbox grid style">
                     <div class="card-header css-bg">
                         <h3>CSS3</h3>
                         <span class="badge">Design</span>
                     </div>
+
                     <div class="card-body">
-                        <p>Maîtrisez la mise en page moderne avec Flexbox, Grid et les animations.</p>                       
+                        <p>Maîtrisez la mise en page moderne avec Flexbox, Grid et les animations.</p>
+
                         <div class="code-preview">
                             <div class="code-dots"><span></span><span></span><span></span></div>
 <pre><code>.container {
@@ -75,6 +88,7 @@
   gap: 1rem;
 }</code></pre>
                         </div>
+
                         <div class="quiz-status">
                             <div class="quiz-info">
                                 <span>Progression Quiz</span>
@@ -85,19 +99,22 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="card-footer">
-                        <a href="RESUME/css.html" class="btn-outline">Voir Résumé</a>
-                        <a href="Quizzes/quiz-dash.html" class="btn-primary">Lancer Quiz</a>
+                        <a href="../RESUME/css.html" class="btn-outline">Voir Résumé</a>
+                        <a href="../Quizzes/quiz-dash.html" class="btn-primary">Lancer Quiz</a>
                     </div>
                 </div>
+
                 <div class="card" data-title="javascript js dom variables fonctions">
                     <div class="card-header js-bg">
                         <h3>JavaScript</h3>
                         <span class="badge">Logique</span>
                     </div>
+
                     <div class="card-body">
                         <p>Rendez vos pages dynamiques grâce à la manipulation du DOM et aux événements.</p>
-                        
+
                         <div class="code-preview">
                             <div class="code-dots"><span></span><span></span><span></span></div>
 <pre><code>const btn = document.querySelector('button');
@@ -116,29 +133,37 @@ btn.addEventListener('click', () => {
                             </div>
                         </div>
                     </div>
+
                     <div class="card-footer">
-                        <a href="RESUME/js.html" class="btn-outline">Voir Résumé</a>
-                        <a href="Quizzes/quiz-dash.html" class="btn-primary">Lancer Quiz</a>
+                        <a href="../RESUME/js.html" class="btn-outline">Voir Résumé</a>
+                        <a href="../Quizzes/quiz-dash.html" class="btn-primary">Lancer Quiz</a>
                     </div>
                 </div>
+
             </div>
         </section>
-    </main><footer>
-    <p>
-        Ibtihal Elbadaoui <br>
-        Bensaoud Khadija <br>
-        Bouhou Manar<br>
-        &copy; 2026 WebQuiz
-    </p>
-</footer>
+    </main>
+
+    <footer>
+        <p>
+            Ibtihal Elbadaoui <br>
+            Bensaoud Khadija <br>
+            Bouhou Manar<br>
+            &copy; 2026 WebQuiz
+        </p>
+    </footer>
+
     <script>
-        const searchInput = document.getElementById('searchInput');       
+        const searchInput = document.getElementById('searchInput');
+
         function filterContent() {
             const filter = searchInput.value.toLowerCase();
             const cards = document.querySelectorAll('.card');
+
             cards.forEach(card => {
                 const keywords = card.getAttribute('data-title');
                 const text = card.innerText.toLowerCase();
+
                 if (keywords.includes(filter) || text.includes(filter)) {
                     card.style.display = 'flex';
                 } else {
@@ -146,7 +171,9 @@ btn.addEventListener('click', () => {
                 }
             });
         }
+
         searchInput.addEventListener('keyup', filterContent);
     </script>
+
 </body>
 </html>
