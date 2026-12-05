@@ -1,47 +1,56 @@
-# WebQuiz
+# 🌸 WebQuiz – Plateforme de révision interactive
 
-## 📌 Présentation
-Le site WebQuiz regroupe les notions essentielles de HTML5, CSS et JavaScript et donne des quizzes sur chaque partie pour faciliter la révision et tester vos connaissances.
+## 1. DASH – Tableau de bord
 
-## 📁 Structure
+Le dossier **DASH** contient la page d'accueil de WebQuiz, qui permet d'accéder aux différentes catégories de quiz.
+
+## 2. QUIZZES – Questionnaires interactifs
+
+Le dossier **Quizzes** regroupe les questionnaires HTML, CSS et JavaScript, ainsi que les fichiers nécessaires à leur fonctionnement.
+
+## 3. RESUME – Résumés des cours
+
+Le dossier **RESUME** rassemble les synthèses des cours HTML, CSS et JavaScript afin de faciliter la consultation et les révisions.
+
+## 4. Structure du projet
+
 ```text
-MAIN-PUSH
-├──README.md
-├──index.html
-├──RESUME/
-|   ├── resume.html
-|   └── style.css
-└──Quizzes/
-    ├──quiz-dash.html
-    ├──html-quiz.html
-    ├──html-quiz2.html
-    ├──html-quiz3.html
-    ├──css-quiz.html
-    ├──css-quiz2.html
-    ├──css-quiz3.html
-    ├──js-quiz.html
-    ├──js-quiz2.html
-    ├──js-quiz3.html
-    ├──web-complet.html
-    ├──quizz.css
-    ├──questions.js
-    └──quiz.js
+├── DASH/
+│   ├── index.html
+│   └── styledash.css
+├── Quizzes/
+│   ├── css-quiz.html
+│   ├── css-quiz2.html
+│   ├── css-quiz3.html
+│   ├── html-quiz.html
+│   ├── html-quiz2.html
+│   ├── html-quiz3.html
+│   ├── js-quiz.html
+│   ├── js-quiz2.html
+│   ├── js-quiz3.html
+│   ├── questions.js
+│   ├── quiz-dash.html
+│   ├── quiz.css
+│   ├── quiz.js
+│   └── web-complet.html
+├── RESUME/
+│   ├── css.html
+│   ├── html.html
+│   ├── js.html
+│   ├── resume.html
+│   └── style.css
+└── README.md
 ```
 
-## 🛠️ Technologies
-- HTML5 : structure et contenu.
-- CSS3 : design et mise en page responsive.
-- Javascript : Interactivité avec le site web.
+## 5. Technologies utilisées
 
-## ✨ Fonctionnalités
-- Résumés organisés en trois parties.
-- Accordéons interactifs.
-- Quiz interactif de différents niveaux.
-- Testez vos connaissances.
+- **HTML5 :** structure des pages web.
+- **CSS3 :** mise en forme et design.
+- **JavaScript :** interactions et fonctionnement des quiz.
 
-## 🚀 Installation
+## 6. Installation et utilisation
 
-Cloner le projet :
+Cloner le dépôt GitHub :
 
 ```bash
 git clone https://github.com/kbensaou/MAIN-PUSH.git
