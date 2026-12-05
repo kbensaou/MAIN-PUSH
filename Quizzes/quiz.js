@@ -70,9 +70,8 @@ function startQuiz(cle) {
     barre.className = "progress-bar";
     const remplissage = document.createElement("div");
     remplissage.className = "progress-fill";
-    remplissage.style.width = (index / questions.length) * 100 + "%";
-    barre.appendChild(remplissage);
-
+    remplissage.style.width =
+    ((index + 1) / questions.length) * 100 + "%";
     const titre = document.createElement("h3");
     titre.className = "question";
     titre.textContent = data.q;
